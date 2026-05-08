@@ -1,0 +1,156 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html { scroll-behavior: smooth; }
+
+body {
+  @apply bg-space-900 text-gray-100 font-sans antialiased;
+  background: linear-gradient(135deg, #03060f 0%, #060d1f 30%, #0a1628 60%, #060d1f 100%);
+  min-height: 100vh;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: rgba(255,255,255,0.03); }
+::-webkit-scrollbar-thumb { background: rgba(0,212,255,0.3); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: rgba(0,212,255,0.5); }
+
+/* Glassmorphism */
+.glass {
+  background: rgba(255,255,255,0.05);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 16px;
+}
+
+.glass-strong {
+  background: rgba(255,255,255,0.08);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1px solid rgba(255,255,255,0.12);
+  border-radius: 16px;
+}
+
+/* Gradient Text */
+.gradient-text {
+  background: linear-gradient(135deg, #00d4ff 0%, #8b5cf6 50%, #00ff88 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.gradient-text-warm {
+  background: linear-gradient(135deg, #ff6b35 0%, #ff0080 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Animated Stars Background */
+@keyframes starsMove {
+  from { transform: translateY(0); }
+  to { transform: translateY(-2000px); }
+}
+
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background-image:
+    radial-gradient(1px 1px at 20px 30px, rgba(255,255,255,0.4), transparent),
+    radial-gradient(1px 1px at 40px 70px, rgba(255,255,255,0.3), transparent),
+    radial-gradient(1px 1px at 50px 160px, rgba(0,212,255,0.3), transparent),
+    radial-gradient(1px 1px at 90px 40px, rgba(255,255,255,0.2), transparent),
+    radial-gradient(1px 1px at 130px 80px, rgba(255,255,255,0.4), transparent),
+    radial-gradient(1.5px 1.5px at 160px 120px, rgba(139,92,246,0.4), transparent),
+    radial-gradient(1px 1px at 200px 50px, rgba(255,255,255,0.3), transparent),
+    radial-gradient(1px 1px at 250px 190px, rgba(0,255,136,0.3), transparent),
+    radial-gradient(1px 1px at 300px 100px, rgba(255,255,255,0.2), transparent),
+    radial-gradient(1.5px 1.5px at 350px 150px, rgba(0,212,255,0.3), transparent);
+  background-size: 400px 400px;
+  animation: starsMove 120s linear infinite;
+  opacity: 0.6;
+}
+
+/* Leaflet map overrides */
+.leaflet-container { background: #060d1f !important; border-radius: 16px; }
+.leaflet-control-zoom a {
+  background: rgba(10,22,40,0.9) !important;
+  color: #00d4ff !important;
+  border-color: rgba(0,212,255,0.3) !important;
+}
+.leaflet-popup-content-wrapper {
+  background: rgba(10,22,40,0.95) !important;
+  color: #e2e8f0 !important;
+  border: 1px solid rgba(0,212,255,0.3) !important;
+  border-radius: 12px !important;
+  box-shadow: 0 0 20px rgba(0,212,255,0.2) !important;
+}
+.leaflet-popup-tip { background: rgba(10,22,40,0.95) !important; }
+
+/* Skeleton loading */
+.skeleton {
+  background: linear-gradient(90deg, rgba(255,255,255,0.04) 25%, rgba(255,255,255,0.08) 50%, rgba(255,255,255,0.04) 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+  border-radius: 8px;
+}
+
+@keyframes shimmer {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+/* Neon border glow */
+.neon-border {
+  position: relative;
+}
+.neon-border::after {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  background: linear-gradient(135deg, rgba(0,212,255,0.4), rgba(139,92,246,0.4), rgba(0,255,136,0.4));
+  z-index: -1;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+.neon-border:hover::after {
+  opacity: 1;
+}
+
+/* Typing indicator dots */
+.typing-dot {
+  animation: typingBounce 1.4s infinite ease-in-out both;
+}
+.typing-dot:nth-child(1) { animation-delay: -0.32s; }
+.typing-dot:nth-child(2) { animation-delay: -0.16s; }
+.typing-dot:nth-child(3) { animation-delay: 0s; }
+
+@keyframes typingBounce {
+  0%, 80%, 100% { transform: scale(0); opacity: 0.5; }
+  40% { transform: scale(1); opacity: 1; }
+}
+
+/* Pulse ring animation */
+@keyframes pulseRing {
+  0% { transform: scale(0.8); opacity: 1; }
+  100% { transform: scale(2.2); opacity: 0; }
+}
+.pulse-ring::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 2px solid #00d4ff;
+  animation: pulseRing 2s cubic-bezier(0.215, 0.61, 0.355, 1) infinite;
+}
+
+#root {
+  position: relative;
+  z-index: 1;
+}
